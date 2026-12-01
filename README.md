@@ -1,6 +1,6 @@
 # [App name]
 
-MSF 8615 Derivatives, Villanova University · Team: [names]
+MSF 8615 Derivatives, Villanova University · Team: Lara Shannon, Laura Dressendofer, Sandra Vijayan
 
 **Live app:** [Streamlit link, once deployed]
 
