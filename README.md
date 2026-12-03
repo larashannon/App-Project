@@ -1,27 +1,36 @@
-# [App name]
+# Airline fuel hedging
 
-MSF 8615 Derivatives, Villanova University · Team: [names]
+MSF 8615 Derivatives, Villanova University · Team: Lara Shannon, Laura Dressendofer, Sandra Vijayan
 
 **Live app:** [Streamlit link, once deployed]
 
-> **Using this template.** On this page, click **Use this template → Create a new repository**
-> (one per team), then invite your teammates. Work in that new repository, not here: a Codespace
-> opened on the template itself saves your commits as a fork of the template, which is public.
-> Then replace every [bracketed] placeholder below and delete this note.
-
 ## The question
-[One or two sentences: what decision, calculation, or risk does the app help a user understand?]
+An airline must buy jet fuel at a future date. If it hedges with heating-oil futures, call options
+or a collar, what will it actually pay per gallon, what does the hedge cost, and how much risk is
+left? Because jet fuel is hedged with heating oil, part of the risk (the basis) cannot be hedged.
 
 ## Inputs and outputs
-- **Inputs:** [what the user enters or uploads]
-- **Outputs:** [numbers, charts, and what they mean]
+- **Inputs:** gallons to buy; months until the purchase; heating-oil futures price today and the
+  basis (jet minus heating oil), in \$/gal; futures volatility and risk-free rate (% per year);
+  hedge ratio; option strikes (\$/gal); a basis-change scenario (\$/gal); and, for the hedge ratio,
+  σ_S, σ_F and ρ from Hull's example, a dated data file or the user.
+- **Outputs:**
+  - *Effective fuel cost* chart: what the airline pays per gallon at each possible jet fuel price,
+    unhedged and under the three hedges (the chart from slide 2 of our presentation).
+  - Total fuel bill in \$ millions at five prices; number of futures contracts; option premiums.
+  - *How much to hedge*: the minimum-variance hedge ratio h*, contracts needed, share of variance
+    removed (ρ²) and the risk left, with a chart of risk against the hedge ratio.
 
 ## Data
-[Where each file in `data/` comes from, when it was saved, and what is observed versus assumed.]
+[TEAMMATE TASK: add the dated EIA file and fill in this section. See PLAN.md.]
 
 | File in `data/` | Source | Date and time saved | Terms of use: can it be public? |
 |---|---|---|---|
 | | | | |
+
+Without a data file, the app uses Hull's textbook example for σ_S, σ_F and ρ, and hypothetical
+market inputs (futures price \$2.50/gal as on slide 2, basis 0, volatility 35%, rate 4%). The app
+labels these as scenarios on screen.
 
 - Save market data as dated files, for example `cboe_spx-options_2026-10-20.csv`, and show the date
   on screen.
@@ -30,11 +39,41 @@ MSF 8615 Derivatives, Villanova University · Team: [names]
 - Hypothetical inputs and stress scenarios are fine. Label them as such.
 
 ## Method
-[Formulas and model assumptions, in plain English. Cite the textbook section.]
+Per gallon, on the purchase date, with jet fuel price S_T, futures price F_T = S_T − b_T
+(b = basis, jet minus heating oil, Hull's "spot minus futures") and hedge ratio h:
+
+| Strategy | What the airline pays per gallon |
+|---|---|
+| Unhedged | S_T |
+| Futures: long h gallons of futures per gallon at F₀ | S_T − h(F_T − F₀). With h = 1 this is F₀ + b_T: only basis risk is left (Hull, Ch. 3) |
+| Call cap at K | S_T − h·max(F_T − K, 0) + h·c·e^{rT} |
+| Collar: long call at K₂, short put at K₁ | S_T − h[max(F_T − K₂, 0) − max(K₁ − F_T, 0)] + h(c − p)e^{rT} |
+
+- **Option premiums** c and p: Black's model for European options on futures (Hull, Ch. 18). They
+  are paid today, so we carry them to the purchase date at the risk-free rate (e^{rT}).
+- **Hedge ratio:** minimum-variance h* = ρ·σ_S/σ_F; contracts N* = h*·Q_A/Q_F, with Q_F = 42,000
+  gallons per NYMEX heating-oil contract (Hull, Ch. 3). Hedge effectiveness = ρ²; risk left
+  = σ_S·√(1 − ρ²).
+- **Assumptions:** European options that expire on the purchase date; the futures position is closed
+  on the purchase date; no daily settlement or interest on margin; constant volatility and rates;
+  the basis change is a scenario the user chooses, not a forecast.
 
 ## Tests
 Run `pytest`. Each test compares the code with a number checked independently:
 - `tests/test_pricing.py`: Black-Scholes prices match Hull's Chapter 15 example; put-call parity holds.
+- `tests/test_hedging.py` (20 tests):
+  - Hedge ratio and contracts match Hull's Ch. 3 airline example (h* ≈ 0.78, 37 contracts).
+  - h* equals the slope of a regression of ΔS on ΔF (a second method); the estimator recovers
+    inputs from hand-built data where the answer is known (h* = 0.5).
+  - Black's put matches Hull's Ch. 18 crude-oil futures example (p ≈ 1.12); Black's call equals the
+    Black-Scholes call on F₀e^{−rT}; put-call parity for futures options holds.
+  - Slide 2 hand calculation: 80% swapped at \$2.50 pays \$2.80 at \$4.00 and \$2.40 at \$2.00.
+  - A full hedge always pays F₀ + b_T; h = 0 equals unhedged; the call caps the cost at
+    K + premium; a collar with both strikes at F₀ equals the futures hedge (no arbitrage).
+  - Invalid inputs (ρ above 1, negative gallons, floor above cap, missing data) are rejected.
+- Tolerances: ±0.005 for textbook values, which Hull rounds to two decimals; 1e-12 for identities.
+- What the tests cannot show: whether the model's assumptions fit a real airline, or whether
+  future volatility and correlation will match the past.
 
 The agent skill in `.agents/skills/check-the-numbers/` tells coding agents how to add checks like these.
 
@@ -50,15 +89,19 @@ New to Streamlit? [`docs/streamlit.md`](docs/streamlit.md) explains how an app w
 reruns from top to bottom on every click), with caching, layout and deployment.
 
 ## Limitations
-[What the app cannot tell you. Which inputs are scenarios rather than observed prices?]
+[TEAMMATE TASK: write this section. See PLAN.md.]
 
 ## AI use
-[Short summary. Details in `AI_LOG.md`.]
+Claude (Anthropic, Opus 5.5) drafted `pricing.py`, the tests in `tests/test_hedging.py` and
+`app.py` from our presentation and the course template. We reviewed and ran them, checked the Hull
+numbers in our own textbook, and ran the critic. Details in `AI_LOG.md`.
 
 ## Team contributions
 | Name | GitHub username | Main contributions |
 |---|---|---|
-| | | |
+| Lara Shannon | | Formulas, tests and app page (with AI, reviewed) |
+| Laura Dressendofer | | |
+| Sandra Vijayan | | |
 
 ---
 
