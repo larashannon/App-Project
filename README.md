@@ -89,7 +89,26 @@ New to Streamlit? [`docs/streamlit.md`](docs/streamlit.md) explains how an app w
 reruns from top to bottom on every click), with caching, layout and deployment.
 
 ## Limitations
-[TEAMMATE TASK: write this section. See PLAN.md.]
+**What the app can't tell you**
+
+- **Whether to hedge, or which hedge is "best."** The app shows the effective fuel cost, the premium and the leftover risk for each strategy. Choosing among them depends on the airline's risk appetite, budget and competitors' hedging, none of which the app models.
+- **The future jet fuel price.** The x-axis is a range of possible prices on the purchase date, not a forecast. The app gives no probabilities for those prices.
+- **Basis risk you haven't entered.** Jet fuel is hedged with heating-oil (NY Harbor ULSD) futures, so the hedge is only as good as the jet–heating oil relationship. The app only shows the basis change you type in on the slider. A real basis move can be larger, and the hedge ratio estimated from past data may not hold in the future.
+- **Real-world costs and frictions.** It ignores margin calls and the cash flow from daily settlement, bid–ask spreads, brokerage fees, taxes and hedge-accounting rules. Contracts can only be traded in whole numbers (for example 38.1 is shown, but you would trade 38).
+- **Exact option prices.** Calls and collars are priced with Black's model (Hull Ch. 17/18), which assumes constant volatility and lognormal futures prices and treats the options as European. Real heating-oil options are usually American and show a volatility smile, so market premiums will differ.
+- **Rolling and timing.** It assumes one futures contract runs to the purchase date. It does not model rolling contracts forward, delivery months that don't match the purchase date, or the airline's fuel use spread over several dates.
+
+**Which inputs are made-up scenarios**
+
+Unless a dated EIA data file is loaded, every market input in the sidebar is a **hypothetical scenario** (it matches slide 2 of our presentation), not an observed price:
+
+- Heating-oil futures price F₀ ($/gal)
+- Basis today (jet spot − futures, $/gal) and the change in basis by the purchase date
+- Futures volatility σ (% per year)
+- Risk-free rate r (% per year)
+- Call/collar cap strike and collar floor strike ($/gal)
+
+The exposure (gallons, months until purchase) and the hedge ratio are choices the user makes. Only the "How much to hedge" tab uses real historical data, and only once `data/eia_jet-heatingoil_*.csv` is in the repo.
 
 ## AI use
 Claude (Anthropic, Opus 5.5) drafted `pricing.py`, the tests in `tests/test_hedging.py` and

@@ -31,7 +31,7 @@ from pricing import (
 
 # ---------------------------------------------------------------------------
 # 1. Hedge ratio: Hull, Ch. 3, cross-hedging example (an airline hedging jet fuel with
-#    heating-oil futures). TO VERIFY in our edition: sigma_F = 0.0313, sigma_S = 0.0263,
+#    heating-oil futures). Hull 8th ed. Global, Example 3.3, p. 59 in our edition: sigma_F = 0.0313, sigma_S = 0.0263,
 #    rho = 0.928, 2,000,000 gallons, 42,000 gallons per contract -> h* = 0.78, 37 contracts.
 # ---------------------------------------------------------------------------
 SIGMA_F, SIGMA_S, RHO, GALLONS = 0.0313, 0.0263, 0.928, 2_000_000
@@ -87,10 +87,10 @@ def test_perfect_correlation_removes_all_risk():
 
 
 # ---------------------------------------------------------------------------
-# 2. Black's model for options on futures (Hull, Ch. 18)
+# 2. Black's model for options on futures (Hull, Ch. 17 in our edition)
 # ---------------------------------------------------------------------------
 def test_black76_put_matches_hull_crude_oil_example():
-    # Hull, Ch. 18 example, TO VERIFY in our edition: European put on crude oil futures,
+    # Hull 8th ed. Global, Example 17.6, p.371 in our edition: European put on crude oil futures,
     # F0 = 20, K = 20, r = 9%, sigma = 25%, T = 4 months -> p = 1.12
     assert black76_put(20, 20, 0.09, 0.25, 4 / 12) == pytest.approx(1.12, abs=0.005)
 
