@@ -10,10 +10,7 @@ or a collar, what will it actually pay per gallon, what does the hedge cost, and
 left? Because jet fuel is hedged with heating oil, part of the risk (the basis) cannot be hedged.
 
 ## Inputs and outputs
-- **Inputs:** gallons to buy; months until the purchase; heating-oil futures price today and the
-  basis (jet minus heating oil), in \$/gal; futures volatility and risk-free rate (% per year);
-  hedge ratio; option strikes (\$/gal); a basis-change scenario (\$/gal); and, for the hedge ratio,
-  σ_S, σ_F and ρ from Hull's example, a dated data file or the user.
+- **Inputs:** gallons to buy; months until the purchase; heating-oil futures price today and the basis (jet minus heating oil), in dollars per gallon; futures volatility and risk-free rate (% per year); hedge ratio; option strikes (dollars per gallon); a basis-change scenario (dollars per gallon); and, for the hedge ratio, σ_S, σ_F and ρ from Hull's example, a dated data file or the user.
 - **Outputs:**
   - *Effective fuel cost* chart: what the airline pays per gallon at each possible jet fuel price,
     unhedged and under the three hedges (the chart from slide 2 of our presentation).
