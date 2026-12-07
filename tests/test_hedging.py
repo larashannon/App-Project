@@ -3,10 +3,8 @@
 Every test names where its expected number comes from: a Hull example, a hand calculation
 (shown in the comment), our presentation, or a financial identity that must hold whatever
 the code does.
-
-TEAM, PLEASE CHECK: the two Hull examples below were supplied by an AI assistant, not copied from
-our book. Before the demo, look them up in our edition of Hull and write the page or example
-number here. If a number differs, change the test, not the code, then see what fails.
+The two Hull examples below were checked against our textbook by Sandra Vijayan on
+2026-12-05; the example or page number is given in each comment.
 """
 from math import exp
 

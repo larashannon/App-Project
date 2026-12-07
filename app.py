@@ -15,6 +15,7 @@ from pricing import (
     GALLONS_PER_CONTRACT,
     black76_call,
     black76_put,
+    check_monthly_prices,
     cost_call_cap,
     cost_collar,
     cost_futures,
@@ -39,9 +40,9 @@ DATA_DIR = Path(__file__).parent / "data"
 
 @st.cache_data
 def load_price_file(path: str) -> pd.DataFrame:
-    """Read a dated CSV with columns date, jet_spot, ho_futures ($/gal)."""
-    df = pd.read_csv(path, parse_dates=["date"]).dropna().sort_values("date")
-    return df
+    """Read a dated CSV with columns date, jet_spot, ho_futures ($/gal). Rows are not dropped or
+    reordered: check_monthly_prices rejects a file with gaps, duplicates or missing values."""
+    return pd.read_csv(path, parse_dates=["date"])
 
 
 # ---------------------------------------------------------------------------
@@ -170,6 +171,7 @@ with tab_ratio:
         path = DATA_DIR / source.split(": ", 1)[1]
         try:
             prices = load_price_file(str(path))
+            check_monthly_prices(prices["date"], prices["jet_spot"], prices["ho_futures"])
             est = estimate_hedge_inputs(prices["jet_spot"].to_numpy(), prices["ho_futures"].to_numpy())
         except (ValueError, KeyError) as e:
             st.error(f"Could not use {path.name}: {e}. It needs columns date, jet_spot, ho_futures in \\$/gal.")

@@ -114,6 +114,33 @@ def hedged_std(sigma_s: float, rho: float) -> float:
     return sigma_s * sqrt(1.0 - hedge_effectiveness(rho))
 
 
+def check_monthly_prices(dates, spot, futures, min_months: int = 24) -> None:
+    """Reject a price file that would give a misleading hedge-ratio estimate.
+
+    dates: observation dates; spot, futures: prices in $/gal. Raises ValueError if any value is
+    missing, a date repeats, dates are out of order, rows are not about one month apart
+    (25-35 days), a price is not positive, or there are fewer than min_months rows.
+    """
+    dates = np.asarray(dates, dtype="datetime64[D]")
+    spot = np.asarray(spot, dtype=float)
+    futures = np.asarray(futures, dtype=float)
+    if not len(dates) == len(spot) == len(futures):
+        raise ValueError("dates, spot and futures must have the same length")
+    if len(dates) < min_months:
+        raise ValueError(f"need at least {min_months} monthly rows, got {len(dates)}")
+    if np.isnat(dates).any() or np.isnan(spot).any() or np.isnan(futures).any():
+        raise ValueError("the file has missing dates or prices")
+    if len(np.unique(dates)) != len(dates):
+        raise ValueError("the file has duplicate dates")
+    gaps = np.diff(dates).astype(int)
+    if (gaps <= 0).any():
+        raise ValueError("dates must be in increasing order")
+    if (gaps < 25).any() or (gaps > 35).any():
+        raise ValueError("rows must be one month apart (a month is missing or repeated)")
+    if (spot <= 0).any() or (futures <= 0).any():
+        raise ValueError("prices must be positive")
+
+
 def estimate_hedge_inputs(spot: np.ndarray, futures: np.ndarray) -> dict:
     """Estimate sigma_S, sigma_F and rho from two aligned price series ($/gal).
 
