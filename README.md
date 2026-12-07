@@ -22,11 +22,11 @@ left? Because jet fuel is hedged with heating oil, part of the risk (the basis) 
     removed (ρ²) and the risk left, with a chart of risk against the hedge ratio.
 
 ## Data
-[TEAMMATE TASK: add the dated EIA file and fill in this section. See PLAN.md.]
+The price data come from the U.S. Energy Information Administration (EIA): monthly U.S. Gulf Coast kerosene-type jet fuel spot prices and monthly New York Harbor No. 2 heating oil futures (contract 1), both in dollars per gallon, from January 2019 to March 2024. EIA stopped publishing futures prices after April 2024, so the data ends in March 2024 and does not include the 2026 fuel shock. Both series are on the same monthly dates, so the app can compare them directly.
 
 | File in `data/` | Source | Date and time saved | Terms of use: can it be public? |
 |---|---|---|---|
-| | | | |
+| eia_jet-heatingoil_2026-12-06.csv | EIA: U.S. Gulf Coast Kerosene-Type Jet Fuel Spot Price FOB (monthly) and NY Harbor No. 2 Heating Oil Futures Contract 1 (monthly), $/gal, Jan 2019–Mar 2024 | 2026-12-06, about 6:36 PM ET | Yes. EIA data is public domain. Credit: "Source: U.S. Energy Information Administration (Dec 2026)." |
 
 Without a data file, the app uses Hull's textbook example for σ_S, σ_F and ρ, and hypothetical
 market inputs (futures price \$2.50/gal as on slide 2, basis 0, volatility 35%, rate 4%). The app
