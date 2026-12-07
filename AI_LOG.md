@@ -31,22 +31,23 @@ second agent's opinion is not proof.
 Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
 do not determine grades.
 
-- Date and commit reviewed:
-- Team members (3-5), GitHub usernames, and own-commit links:
-- Evidence inspected and evidence it could not see:
+- Date and commit reviewed: 2026-12-06, commit fed5556
+- Team members (3-5), GitHub usernames, and own-commit links: Lara Shannon (larashannon), Laura Dressendofer (LauraDressendofer), Sandra Vijayan (5sandracodes-ai)
+- Evidence inspected and evidence it could not see: Code, tests, data and RUBRIC.md; it did not see the live app, the AI log or commit links
 
 | Criterion | Level | Maximum | Awarded | Evidence and next step |
 |---|---|---|---|---|
-| 1. Finance | | 25 | | |
-| 2. Verification | | 25 | | |
-| 3. Working app | | 10 | | |
-| 4. Data and privacy | | 10 | | |
-| 5. Agent supervision | | 10 | | |
-| 6. Group presentation and demo (practice) | | 15 | | |
+| 1. Finance | 2 | 25 | 16.25 | Purpose clear; basis and hedge calculations need clearer explanation |
+| 2. Verification | 2 | 25 | 16.25 | Recognized a test but could not justify it; practice explaining each check |
+| 3. Working app | 3 | 10 | 8.50 | Structure and data tests supported; no live demo this round |
+| 4. Data and privacy | 3 | 10 | 8.50 | Units and date range clear; chart range is a scenario, not the data |
+| 5. Agent supervision | — | 10 | — | Not assessed; point to AI_LOG sections 1–2 next time |
+| 6. Group presentation and demo (practice) | 2 | 15 | 9.75 | Needed prompting; practice with the full team on Monday |
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
 | | | | |
+2026-12-06 | GitHub Copilot, examiner agent | Six-question practice quiz (Lara only) | Recorded answers and corrections; no files changed | Reviewed against the repository and RUBRIC.md; live app and commit links not shown. Next: full-team practice on Monday.
 
 Use the level conversion in `RUBRIC.md`. Mark evidence the examiner could not see "not assessed",
 and report a complete total only when every criterion is assessed.
