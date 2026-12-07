@@ -1,8 +1,8 @@
-# [App name]
+# [Airline Fuel Hedging App]
 
 MSF 8615 Derivatives, Villanova University · Team: Lara Shannon, Laura Dressendofer, Sandra Vijayan
 
-**Live app:** [Streamlit link, once deployed]
+**Live app:** [(https://app-project-meqfsfdqytk8w9zbqnqwjk.streamlit.app)]
 
 ## The question
 An airline must buy jet fuel at a future date. If it hedges with heating-oil futures, call options
