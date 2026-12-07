@@ -51,3 +51,17 @@ do not determine grades.
 
 Use the level conversion in `RUBRIC.md`. Mark evidence the examiner could not see "not assessed",
 and report a complete total only when every criterion is assessed.
+
+### Six-question demo practice — 2026-12-06
+
+GitHub Copilot, Copilot SDK in VS Code, quizzed Lara Shannon on the financial question, futures formula, basis changes, full-hedge verification, and data-versus-scenario labeling.
+
+Lara identified the airline hedging purpose and that users choose scenarios. Corrections covered: the app compares possible future prices rather than predicting one; the futures formula is not a strike price; hedge ratios are decimals; basis is jet fuel minus heating oil; and the chart range is a scenario range, not the EIA data range.
+
+Key corrections:
+- 80% hedge at S_T = $4.00 and F0 = $2.50: $2.80/gal.
+- Basis +$0.35/gal with a full hedge: F0 + basis = $2.85/gal.
+- The independent full-hedge test is test_full_hedge_leaves_only_basis_risk.
+- EIA data covers January 2019–March 2024 and is used for the minimum-variance estimate.
+
+Practice rubric: Criterion 1 level 2; Criterion 2 level 2; Criterion 3 level 3; Criterion 4 level 3; Criterion 5 not assessed; Criterion 6 level 2. Live app evidence and own-account commit links were unavailable. No files changed during the quiz.
