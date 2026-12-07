@@ -97,7 +97,7 @@ reruns from top to bottom on every click), with caching, layout and deployment.
 
 **Which inputs are made-up scenarios**
 
-Unless a dated EIA data file is loaded, every market input in the sidebar is a **hypothetical scenario** (it matches slide 2 of our presentation), not an observed price:
+Every market input in the sidebar is a hypothetical scenario (it matches slide 2 of our presentation), not an observed price:
 
 - Heating-oil futures price F₀ ($/gal)
 - Basis today (jet spot − futures, $/gal) and the change in basis by the purchase date
@@ -108,16 +108,13 @@ Unless a dated EIA data file is loaded, every market input in the sidebar is a *
 The exposure (gallons, months until purchase) and the hedge ratio are choices the user makes. Only the "How much to hedge" tab uses real historical data, and only once `data/eia_jet-heatingoil_*.csv` is in the repo.
 
 ## AI use
-Claude (Anthropic, Opus 5.5) drafted `pricing.py`, the tests in `tests/test_hedging.py` and
-`app.py` from our presentation and the course template. We reviewed and ran them, checked the Hull
-numbers in our own textbook, and ran the critic. Details in `AI_LOG.md`.
+Claude (Anthropic, Opus 5.5) drafted `pricing.py`, `app.py` and the tests from our presentation and the course template, and later drafted fixes for the critic's findings. We reviewed and ran all of it, checked the Hull numbers in our own textbook, downloaded and checked the EIA data ourselves, and ran the critic (GitHub Copilot) twice; it found no calculation errors and six issues, all fixed and tested. Details in `AI_LOG.md`.
 
 ## Team contributions
 | Name | GitHub username | Main contributions |
-|---|---|---|
-| Lara Shannon | | Formulas, tests and app page (with AI, reviewed) |
-| Laura Dressendofer | | |
-| Sandra Vijayan | | |
+| Lara Shannon | larashannon | Set up the repository; formulas, tests and app page (with AI, reviewed); deployment; ran the critic and fixed its findings |
+| Laura Dressendofer | LauraDressendofer | EIA price data (dated file, series and terms of use); README Data section |
+| Sandra Vijayan | 5sandracodes-ai | Checked the Hull examples in our textbook; README Limitations section |
 
 ---
 
