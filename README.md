@@ -1,4 +1,4 @@
-# [App name]
+# [Airline Fuel Hedging App]
 
 MSF 8615 Derivatives, Villanova University · Team: Lara Shannon, Laura Dressendofer, Sandra Vijayan
 
