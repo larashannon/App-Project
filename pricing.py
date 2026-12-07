@@ -114,6 +114,21 @@ def hedged_std(sigma_s: float, rho: float) -> float:
     return sigma_s * sqrt(1.0 - hedge_effectiveness(rho))
 
 
+def hedged_std_at(h, sigma_s: float, sigma_f: float, rho: float):
+    """Std. dev. of the hedged cost per gallon for hedge ratio h ($/gal):
+    sqrt(sigma_S^2 + h^2 sigma_F^2 - 2 h rho sigma_S sigma_F). Works on a number or an array of h."""
+    h = np.asarray(h, dtype=float)
+    var = sigma_s**2 + h**2 * sigma_f**2 - 2 * h * rho * sigma_s * sigma_f
+    return np.sqrt(np.maximum(var, 0.0))
+
+
+def hedge_ratio_grid(h_star: float, n: int = 121) -> np.ndarray:
+    """Hedge ratios to plot: from min(0, 1.25 h*) to max(1.5, 1.25 h*), always including h* itself,
+    so the chart's lowest point is the true minimum (critic review, 2026-12-06)."""
+    lo, hi = min(0.0, 1.25 * h_star), max(1.5, 1.25 * h_star)
+    return np.unique(np.r_[np.linspace(lo, hi, n), h_star])
+
+
 def check_monthly_prices(dates, spot, futures, min_months: int = 24) -> None:
     """Reject a price file that would give a misleading hedge-ratio estimate.
 

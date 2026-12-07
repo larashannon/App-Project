@@ -1,4 +1,4 @@
-# [Airline Fuel Hedging App]
+# Airline Fuel Hedging App
 
 MSF 8615 Derivatives, Villanova University · Team: Lara Shannon, Laura Dressendofer, Sandra Vijayan
 
@@ -27,6 +27,9 @@ The price data come from the U.S. Energy Information Administration (EIA): month
 | File in `data/` | Source | Date and time saved | Terms of use: can it be public? |
 |---|---|---|---|
 | eia_jet-heatingoil_2026-12-06.csv | EIA: U.S. Gulf Coast Kerosene-Type Jet Fuel Spot Price FOB (monthly) and NY Harbor No. 2 Heating Oil Futures Contract 1 (monthly), $/gal, Jan 2019–Mar 2024 | 2026-12-06, about 6:36 PM ET | Yes. EIA data is public domain. Credit: "Source: U.S. Energy Information Administration (Dec 2026)." |
+
+- Jet fuel: EIA series `EER_EPJK_PF4_RGC_DPG` (monthly), from https://www.eia.gov/dnav/pet/PET_PRI_SPT_S1_M.htm
+- Heating-oil futures: EIA series `EER_EPD2F_PE1_Y35NY_DPG` (monthly), from https://www.eia.gov/dnav/pet/PET_PRI_FUT_S1_M.htm. That page states that futures prices after April 5, 2024, are not available, which is why our data ends in March 2024.
 
 Without a data file, the app uses Hull's textbook example for σ_S, σ_F and ρ, and hypothetical
 market inputs (futures price \$2.50/gal as on slide 2, basis 0, volatility 35%, rate 4%). The app

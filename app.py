@@ -22,7 +22,9 @@ from pricing import (
     cost_unhedged,
     estimate_hedge_inputs,
     hedge_effectiveness,
+    hedge_ratio_grid,
     hedged_std,
+    hedged_std_at,
     min_variance_hedge_ratio,
     optimal_contracts,
 )
@@ -196,8 +198,8 @@ with tab_ratio:
     m4.metric("Risk left per gallon (std dev)", f"${hedged_std(sigma_s, rho):.4f}")
     m4.caption(f"Unhedged: \\${sigma_s:.4f} per gallon")
 
-    hs = np.linspace(0, 1.5, 61)
-    sd = np.sqrt(sigma_s**2 + hs**2 * sigma_f**2 - 2 * hs * rho * sigma_s * sigma_f)
+    hs = hedge_ratio_grid(h_star)
+    sd = hedged_std_at(hs, sigma_s, sigma_f, rho)
     risk_df = pd.DataFrame({"Hedge ratio h": hs, "Std dev of hedged cost ($/gal)": sd})
     line = alt.Chart(risk_df).mark_line(strokeWidth=2.5).encode(x="Hedge ratio h", y="Std dev of hedged cost ($/gal)")
     rule = alt.Chart(pd.DataFrame({"h": [h_star]})).mark_rule(strokeDash=[4, 4]).encode(x="h")

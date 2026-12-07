@@ -22,6 +22,8 @@ second agent's opinion is not proof.
 | 2026-12-06 | fa0f901 | App silently dropped missing rows and kept duplicate dates, which could merge months across gaps | medium | Added check_monthly_prices; the app now rejects missing, duplicate, unsorted or non-monthly rows (a34a93c) | tests/test_data.py: 7 validation tests |
 | 2026-12-06 | fa0f901 | Test file still said the Hull numbers were AI-supplied | low | Sandra had verified them on 2026-12-05; updated the note (a34a93c) | — |
 | 2026-12-06 | fa0f901 | No tests on the data snapshot | medium | Added snapshot tests: file name, columns, clean monthly data, $/gal range, h* = regression slope on real data (a34a93c) | tests/test_data.py: 5 snapshot tests |
+| 2026-12-06 | a34a93c | Risk chart stopped at h = 1.5, so the minimum could fall off the chart when h* > 1.5 | medium | Chart range now always includes h*; new functions hedged_std_at and hedge_ratio_grid | tests/test_risk_chart.py: 6 tests |
+| 2026-12-06 | a34a93c | Data source had no EIA series codes or links | low | Added both series codes (EER_EPJK_PF4_RGC_DPG, EER_EPD2F_PE1_Y35NY_DPG) and EIA page links to the README | — |
 
 ## 3. Examiner practice
 Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
