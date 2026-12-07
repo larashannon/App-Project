@@ -10,10 +10,7 @@ or a collar, what will it actually pay per gallon, what does the hedge cost, and
 left? Because jet fuel is hedged with heating oil, part of the risk (the basis) cannot be hedged.
 
 ## Inputs and outputs
-- **Inputs:** gallons to buy; months until the purchase; heating-oil futures price today and the
-  basis (jet minus heating oil), in \$/gal; futures volatility and risk-free rate (% per year);
-  hedge ratio; option strikes (\$/gal); a basis-change scenario (\$/gal); and, for the hedge ratio,
-  σ_S, σ_F and ρ from Hull's example, a dated data file or the user.
+- **Inputs:** gallons to buy; months until the purchase; heating-oil futures price today and the basis (jet minus heating oil), in dollars per gallon; futures volatility and risk-free rate (% per year); hedge ratio; option strikes (dollars per gallon); a basis-change scenario (dollars per gallon); and, for the hedge ratio, σ_S, σ_F and ρ from Hull's example, a dated data file or the user.
 - **Outputs:**
   - *Effective fuel cost* chart: what the airline pays per gallon at each possible jet fuel price,
     unhedged and under the three hedges (the chart from slide 2 of our presentation).
@@ -34,12 +31,6 @@ The price data come from the U.S. Energy Information Administration (EIA): month
 Without a data file, the app uses Hull's textbook example for σ_S, σ_F and ρ, and hypothetical
 market inputs (futures price \$2.50/gal as on slide 2, basis 0, volatility 35%, rate 4%). The app
 labels these as scenarios on screen.
-
-- Save market data as dated files, for example `cboe_spx-options_2026-10-20.csv`, and show the date
-  on screen.
-- Licensed data (Bloomberg, FactSet, Risk.net, WRDS, ...) does not go into a public repository or
-  into AI tools. Keep it in `data/licensed/` (ignored by git) and run your code on it yourself.
-- Hypothetical inputs and stress scenarios are fine. Label them as such.
 
 ## Method
 Per gallon, on the purchase date, with jet fuel price S_T, futures price F_T = S_T − b_T
@@ -74,6 +65,9 @@ Run `pytest`. Each test compares the code with a number checked independently:
   - A full hedge always pays F₀ + b_T; h = 0 equals unhedged; the call caps the cost at
     K + premium; a collar with both strikes at F₀ equals the futures hedge (no arbitrage).
   - Invalid inputs (ρ above 1, negative gallons, floor above cap, missing data) are rejected.
+ - `tests/test_data.py` (12 tests): the data check rejects missing values, duplicate dates, missing months, unsorted dates and non-positive prices; the EIA file has a dated name, the right columns, clean monthly rows and prices in dollars per gallon; and on the real data, h* equals the regression slope (1.05).
+- `tests/test_risk_chart.py` (6 tests): the risk chart's lowest point is h* even when h* is above 1.5 or negative; the curve equals σ_S at h = 0 and σ_S·√(1 − ρ²) at h*.
+- In total `pytest` runs 42 tests, all passing.
 - Tolerances: ±0.005 for textbook values, which Hull rounds to two decimals; 1e-12 for identities.
 - What the tests cannot show: whether the model's assumptions fit a real airline, or whether
   future volatility and correlation will match the past.
@@ -103,7 +97,7 @@ reruns from top to bottom on every click), with caching, layout and deployment.
 
 **Which inputs are made-up scenarios**
 
-Unless a dated EIA data file is loaded, every market input in the sidebar is a **hypothetical scenario** (it matches slide 2 of our presentation), not an observed price:
+Every market input in the sidebar is a hypothetical scenario (it matches slide 2 of our presentation), not an observed price:
 
 - Heating-oil futures price F₀ ($/gal)
 - Basis today (jet spot − futures, $/gal) and the change in basis by the purchase date
@@ -114,16 +108,14 @@ Unless a dated EIA data file is loaded, every market input in the sidebar is a *
 The exposure (gallons, months until purchase) and the hedge ratio are choices the user makes. Only the "How much to hedge" tab uses real historical data, and only once `data/eia_jet-heatingoil_*.csv` is in the repo.
 
 ## AI use
-Claude (Anthropic, Opus 5.5) drafted `pricing.py`, the tests in `tests/test_hedging.py` and
-`app.py` from our presentation and the course template. We reviewed and ran them, checked the Hull
-numbers in our own textbook, and ran the critic. Details in `AI_LOG.md`.
+Claude (Anthropic, Opus 5.5) drafted `pricing.py`, `app.py` and the tests from our presentation and the course template, and later drafted fixes for the critic's findings. We reviewed and ran all of it, checked the Hull numbers in our own textbook, downloaded and checked the EIA data ourselves, and ran the critic (GitHub Copilot) twice; it found no calculation errors and six issues, all fixed and tested. Details in `AI_LOG.md`.
 
 ## Team contributions
 | Name | GitHub username | Main contributions |
 |---|---|---|
-| Lara Shannon | | Formulas, tests and app page (with AI, reviewed) |
-| Laura Dressendofer | | |
-| Sandra Vijayan | | |
+| Lara Shannon | larashannon | Set up the repository; formulas, tests and app page (with AI, reviewed); deployment; ran the critic and fixed its findings |
+| Laura Dressendofer | LauraDressendofer | EIA price data (dated file, series and terms of use); README Data section |
+| Sandra Vijayan | 5sandracodes-ai | Checked the Hull examples in our textbook; README Limitations section |
 
 ---
 
