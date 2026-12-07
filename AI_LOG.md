@@ -9,8 +9,10 @@ to explain at the demo.
 
 | Date | Who | Tool and model | What we asked | What we kept or changed | How we checked it |
 |---|---|---|---|---|---|
-| 2026-10-20 | (name) | GitHub Copilot, Auto | Explain pricing.py and the tests | Nothing changed | Read the code and ran pytest |
-| 2026-12-03 | | Claude (Opus 5.5), Claude app | Draft pricing.py, tests/test_hedging.py and app.py for airline fuel hedging, from our presentation and the template | [what we kept or changed after review] | 24 tests pass; [Hull examples checked in our book by ...]; [critic run on commit ...] |
+| 2026-12-03 | Lara Shannon | Claude (Opus 5.5), Claude app | Draft pricing.py, tests/test_hedging.py and app.py from our presentation and the course template | Kept as drafted; the AI marked the two Hull numbers "TO VERIFY" because it could not see our textbook | 24 tests passed; Sandra checked both Hull examples in our textbook (2026-12-05); ran the app on the laptop and on Streamlit |
+| 2026-12-06 | Lara Shannon | Claude (Opus 5.5), Claude app | Why EIA showed no recent futures data; which EIA series to use | Used EIA's Jan 2019–Mar 2024 window, since EIA stopped publishing futures after April 2024 | Laura downloaded the data from EIA herself; series codes checked on the EIA page |
+| 2026-12-06 | Lara Shannon | Claude (Opus 5.5), Claude app | Draft fixes for the critic's findings | Kept check_monthly_prices, tests/test_data.py, the chart-range fix and tests/test_risk_chart.py | pytest: 42 passed; re-ran the critic, which found no calculation errors |
+| 2026-12-06 | Lara Shannon | GitHub Copilot, critic agent | Two adversarial reviews of the code, tests and data | Findings and fixes in section 2 | Approved each command one at a time after reading it; no "Allow All" |
 
 ## 2. Critic review
 Run the critic agent in a **new chat session**, before each milestone and before the demo. Log every
