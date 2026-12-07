@@ -65,7 +65,7 @@ Run `pytest`. Each test compares the code with a number checked independently:
   - A full hedge always pays F₀ + b_T; h = 0 equals unhedged; the call caps the cost at
     K + premium; a collar with both strikes at F₀ equals the futures hedge (no arbitrage).
   - Invalid inputs (ρ above 1, negative gallons, floor above cap, missing data) are rejected.
-  - `tests/test_data.py` (12 tests): the data check rejects missing values, duplicate dates, missing months, unsorted dates and non-positive prices; the EIA file has a dated name, the right columns, clean monthly rows and prices in dollars per gallon; and on the real data, h* equals the regression slope (1.05).
+ - `tests/test_data.py` (12 tests): the data check rejects missing values, duplicate dates, missing months, unsorted dates and non-positive prices; the EIA file has a dated name, the right columns, clean monthly rows and prices in dollars per gallon; and on the real data, h* equals the regression slope (1.05).
 - `tests/test_risk_chart.py` (6 tests): the risk chart's lowest point is h* even when h* is above 1.5 or negative; the curve equals σ_S at h = 0 and σ_S·√(1 − ρ²) at h*.
 - In total `pytest` runs 42 tests, all passing.
 - Tolerances: ±0.005 for textbook values, which Hull rounds to two decimals; 1e-12 for identities.
