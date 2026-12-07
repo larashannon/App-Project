@@ -112,6 +112,7 @@ Claude (Anthropic, Opus 5.5) drafted `pricing.py`, `app.py` and the tests from o
 
 ## Team contributions
 | Name | GitHub username | Main contributions |
+|---|---|---|
 | Lara Shannon | larashannon | Set up the repository; formulas, tests and app page (with AI, reviewed); deployment; ran the critic and fixed its findings |
 | Laura Dressendofer | LauraDressendofer | EIA price data (dated file, series and terms of use); README Data section |
 | Sandra Vijayan | 5sandracodes-ai | Checked the Hull examples in our textbook; README Limitations section |
