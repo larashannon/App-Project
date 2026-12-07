@@ -18,8 +18,10 @@ finding, including the ones you decide not to fix, and say why. Check each findi
 second agent's opinion is not proof.
 
 | Date | Commit reviewed | Finding | Severity (high/med/low) | What we did | Test added |
-|---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-06 | fa0f901 | README data table blank: no source, date or terms of use | medium | Filled in EIA series, units, date range, access date and terms (a34a93c) | — |
+| 2026-12-06 | fa0f901 | App silently dropped missing rows and kept duplicate dates, which could merge months across gaps | medium | Added check_monthly_prices; the app now rejects missing, duplicate, unsorted or non-monthly rows (a34a93c) | tests/test_data.py: 7 validation tests |
+| 2026-12-06 | fa0f901 | Test file still said the Hull numbers were AI-supplied | low | Sandra had verified them on 2026-12-05; updated the note (a34a93c) | — |
+| 2026-12-06 | fa0f901 | No tests on the data snapshot | medium | Added snapshot tests: file name, columns, clean monthly data, $/gal range, h* = regression slope on real data (a34a93c) | tests/test_data.py: 5 snapshot tests |
 
 ## 3. Examiner practice
 Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
