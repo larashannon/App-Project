@@ -32,12 +32,6 @@ Without a data file, the app uses Hull's textbook example for σ_S, σ_F and ρ,
 market inputs (futures price \$2.50/gal as on slide 2, basis 0, volatility 35%, rate 4%). The app
 labels these as scenarios on screen.
 
-- Save market data as dated files, for example `cboe_spx-options_2026-10-20.csv`, and show the date
-  on screen.
-- Licensed data (Bloomberg, FactSet, Risk.net, WRDS, ...) does not go into a public repository or
-  into AI tools. Keep it in `data/licensed/` (ignored by git) and run your code on it yourself.
-- Hypothetical inputs and stress scenarios are fine. Label them as such.
-
 ## Method
 Per gallon, on the purchase date, with jet fuel price S_T, futures price F_T = S_T − b_T
 (b = basis, jet minus heating oil, Hull's "spot minus futures") and hedge ratio h:
